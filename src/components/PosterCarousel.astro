@@ -19,7 +19,8 @@ const POSTER_HEIGHT = 160;
     <Kicker tone="muted" spacing={26}>{kicker}</Kicker>
   </div>
   <div class="strip" data-reveal="right">
-    <div class="scroller">
+    <!-- Focusable so keyboard users can scroll the strip when reduced motion stops the drift. -->
+    <div class="scroller" tabindex="0" role="group" aria-label={label}>
       <ul class="track">
         {
           posters.map((poster) => (
@@ -80,6 +81,10 @@ const POSTER_HEIGHT = 160;
     height: 160px;
     width: auto;
     display: block;
+  }
+
+  .scroller:focus-visible {
+    outline-offset: -2px;
   }
 
   .edges {
