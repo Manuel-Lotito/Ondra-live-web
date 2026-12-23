@@ -1,11 +1,15 @@
 ---
+import BusinessUnits from '../../components/BusinessUnits.astro';
+import Hero from '../../components/Hero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { OTROS_HERO, UNIDADES, UNIDADES_SECTION } from '../../data/otros';
 import { PAGE_META } from '../../data/pages';
 
 const { title, description } = PAGE_META.otros;
 ---
 
 <BaseLayout title={title} description={description} page="otros">
-  {/* TODO(stage 6): replace with the hero, which carries the page's visible h1. */}
-  <h1 class="visually-hidden">Otros servicios</h1>
+  <Hero content={OTROS_HERO} page="otros" />
+
+  <BusinessUnits text={UNIDADES_SECTION} units={UNIDADES} />
 </BaseLayout>
