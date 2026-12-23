@@ -1,19 +1,11 @@
 ---
-import { INDEXABLE, SITE_NAME } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PAGE_META } from '../data/pages';
+
+const { title, description } = PAGE_META.wifi;
 ---
 
-<!doctype html>
-<html lang="es-AR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
-    <title>{SITE_NAME}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{SITE_NAME}</h1>
-      <p>Sitio en construcción.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout title={title} description={description} page="wifi">
+  {/* TODO(stage 3): replace with the hero, which carries the page's visible h1. */}
+  <h1 class="visually-hidden">WiFi y redes</h1>
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PAGE_META } from '../../data/pages';
+
+const { title, description } = PAGE_META.cctv;
+---
+
+<BaseLayout title={title} description={description} page="cctv">
+  {/* TODO(stage 5): replace with the hero, which carries the page's visible h1. */}
+  <h1 class="visually-hidden">CCTV y seguridad</h1>
+</BaseLayout>

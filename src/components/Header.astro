@@ -1,0 +1,185 @@
+---
+import logo from '../assets/ondra-live.svg';
+import { TABS, ctaLink, pageLinks, type PageId } from '../data/nav';
+import Icon from './Icon.astro';
+
+interface Props {
+  page: PageId;
+}
+
+const { page } = Astro.props;
+
+const LOGO_HEIGHT = 19;
+const logoWidth = Math.round((LOGO_HEIGHT * logo.width) / logo.height);
+const links = pageLinks(page);
+const cta = ctaLink(page);
+---
+
+<header class="header">
+  <a class="logo" href="/" aria-label="Ondra live">
+    <img src={logo.src} alt="" width={logoWidth} height={LOGO_HEIGHT} />
+  </a>
+
+  <nav class="tabs" aria-label="Servicios">
+    {
+      TABS.map((tab) => (
+        <a
+          class="tab"
+          href={tab.href}
+          aria-label={tab.label}
+          aria-current={tab.id === page ? 'page' : undefined}
+        >
+          <Icon name={tab.icon} size="18px" />
+          <span class="tab-label">{tab.label}</span>
+          {tab.id === page && <span class="tab-underline" aria-hidden="true" />}
+        </a>
+      ))
+    }
+  </nav>
+
+  <nav class="page-links" aria-label="En esta página">
+    {
+      links.map((link) => (
+        <a class="page-link" href={link.href}>
+          <Icon name={link.icon} size="18px" />
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <a class="cta" href={cta.href}>{cta.label}</a>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    padding: 15px max(24px, calc((100% - 1180px) / 2));
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    flex: none;
+  }
+
+  .logo img {
+    height: 19px;
+    width: auto;
+    display: block;
+  }
+
+  .tabs,
+  .page-links {
+    display: flex;
+    gap: 4px;
+    align-self: stretch;
+    align-items: stretch;
+  }
+
+  .page-links {
+    padding-left: 14px;
+    border-left: 1px solid var(--color-divider);
+    margin-left: 4px;
+  }
+
+  .tab,
+  .page-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-text) 62%, transparent);
+  }
+
+  .tab:hover,
+  .page-link:hover {
+    color: var(--color-text);
+  }
+
+  .tab {
+    position: relative;
+    padding: 0 16px;
+    flex: none;
+    /* The mockup renders tabs as <button>, which uses line-height: normal. */
+    line-height: normal;
+  }
+
+  .tab[aria-current='page'],
+  .tab[aria-current='page']:hover {
+    color: #2b5aa9;
+  }
+
+  .tab-underline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -16px;
+    height: 2px;
+    background: var(--color-accent);
+  }
+
+  .page-link {
+    padding: 0 14px;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 15px;
+    white-space: nowrap;
+    flex: none;
+    background: #2b5aa9;
+    border: 1px solid #2b5aa9;
+    border-radius: 2px;
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f9f7f1;
+  }
+
+  .cta:hover {
+    background: #1f4686;
+    border-color: #1f4686;
+    color: #f9f7f1;
+  }
+
+  @media (max-width: 1280px) {
+    .page-links {
+      display: none;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .tab-label {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .cta {
+      display: none;
+    }
+
+    .tab {
+      padding: 0 10px;
+    }
+  }
+</style>

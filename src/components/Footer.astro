@@ -1,0 +1,52 @@
+---
+import logo from '../assets/ondra-live.svg';
+import { CONTACT, FOOTER_TAGLINE, SITE_NAME } from '../data/site';
+
+const LOGO_HEIGHT = 17;
+const logoWidth = Math.round((LOGO_HEIGHT * logo.width) / logo.height);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="inner">
+    <span class="logo">
+      <img src={logo.src} alt="ONDRA.live" width={logoWidth} height={LOGO_HEIGHT} />
+    </span>
+    <span class="tagline">{FOOTER_TAGLINE}</span>
+    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+    <span>© {year} {SITE_NAME}</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-divider);
+    padding: 34px 24px;
+  }
+
+  .inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 32px;
+    align-items: center;
+    font-size: 13px;
+    color: color-mix(in srgb, var(--color-text) 58%, transparent);
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .logo img {
+    height: 17px;
+    width: auto;
+    display: block;
+  }
+
+  .tagline {
+    margin-right: auto;
+  }
+</style>

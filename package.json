@@ -18,6 +18,8 @@
     "url": "git+https://github.com/Manuel-Lotito/Ondra-live-web.git"
   },
   "dependencies": {
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
     "astro": "7.5.3"
   },
   "devDependencies": {
