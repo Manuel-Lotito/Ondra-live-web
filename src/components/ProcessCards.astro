@@ -1,0 +1,118 @@
+---
+import type { Step } from '../data/wifi';
+import { cardBackground } from '../utils/cardBackground';
+
+/** Numbered process steps as cards. */
+interface Props {
+  steps: readonly Step[];
+}
+
+const { steps } = Astro.props;
+const background = await cardBackground();
+---
+
+<ol class="grid" style={`--card-texture: ${background}`}>
+  {
+    steps.map((step) => (
+      <li class="card" data-reveal="up">
+        <div class="head">
+          <span class="num">{step.num}</span>
+          <span class="rule" aria-hidden="true" />
+        </div>
+        <h3 class="title">{step.title}</h3>
+        <p class="text">{step.text}</p>
+        <p class="timing">{step.timing}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    border: 1px solid var(--color-accent-200);
+    border-radius: var(--radius-md);
+    background-image:
+      linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--color-accent-200) 88%, transparent),
+        color-mix(in srgb, var(--color-accent-100) 94%, transparent) 70%
+      ),
+      var(--card-texture);
+    background-size: cover, cover;
+    background-position: center, center;
+    padding: 26px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card:hover {
+    border-color: var(--color-accent-300);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .num {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-brand);
+    font-feature-settings: 'tnum' 1;
+  }
+
+  .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--color-accent-300);
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .text {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.62;
+    margin: 0;
+    color: color-mix(in srgb, var(--color-text) 74%, transparent);
+  }
+
+  .timing {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

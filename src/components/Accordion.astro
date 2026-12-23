@@ -1,0 +1,97 @@
+---
+/**
+ * Disclosure list built on native <details>, so it works without JavaScript.
+ * Accordions that share `name` form one group: opening an item closes the
+ * others, even across separate lists. All items start closed.
+ *
+ * The panel content comes from a function slot that receives each item:
+ *   <Accordion name="x" items={items}>{(item) => <p>{item.text}</p>}</Accordion>
+ *
+ * Typography defaults to the mockup's specs list; override the custom
+ * properties --accordion-title-size, --accordion-title-line-height and
+ * --accordion-padding from the parent for other lists.
+ */
+interface Props {
+  name: string;
+  items: readonly { title: string }[];
+}
+
+const { name, items } = Astro.props;
+const panels = await Promise.all(items.map((item) => Astro.slots.render('default', [item])));
+---
+
+<div class="accordion">
+  {
+    items.map((item, i) => (
+      <details class="item" name={name} data-reveal="up">
+        <summary class="summary">
+          <span class="title">{item.title}</span>
+          <span class="sign" aria-hidden="true" />
+        </summary>
+        <Fragment set:html={panels[i]} />
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .accordion {
+    display: grid;
+    gap: 0;
+    align-content: start;
+  }
+
+  .item {
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: var(--accordion-padding, 22px 0);
+    list-style: none;
+    cursor: pointer;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: var(--accordion-title-size, 25px);
+    line-height: var(--accordion-title-line-height, 1.24);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .summary:hover {
+    color: var(--color-brand);
+  }
+
+  .title {
+    flex: 1;
+  }
+
+  .sign {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-accent-300);
+    border-radius: 50%;
+    color: var(--color-brand);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .sign::before {
+    content: '+';
+  }
+
+  .item[open] .sign::before {
+    content: '–';
+  }
+</style>

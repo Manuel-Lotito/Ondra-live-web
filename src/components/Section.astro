@@ -1,0 +1,22 @@
+---
+/** Content section: centered, up to 1400px wide, with the mockup's vertical padding. */
+interface Props {
+  id: string;
+  paddingTop?: number;
+  paddingBottom?: number;
+}
+
+const { id, paddingTop = 84, paddingBottom = 40 } = Astro.props;
+---
+
+<section id={id} class="section" style={`--section-pt: ${paddingTop}px; --section-pb: ${paddingBottom}px`}>
+  <slot />
+</section>
+
+<style>
+  .section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--section-pt) 24px var(--section-pb);
+  }
+</style>

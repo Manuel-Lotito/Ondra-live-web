@@ -1,0 +1,47 @@
+---
+import type { Spec } from '../data/wifi';
+import Accordion from './Accordion.astro';
+
+/** Specs accordion in two columns; one item open at a time across both. */
+interface Props {
+  items: readonly Spec[];
+}
+
+const { items } = Astro.props;
+/** The mockup puts the first four items in the left column. */
+const FIRST_COLUMN = 4;
+const columns = [items.slice(0, FIRST_COLUMN), items.slice(FIRST_COLUMN)];
+---
+
+<div class="columns">
+  {
+    columns.map((column) => (
+      <Accordion name="especificaciones" items={column}>
+        {(item: Spec) => <p class="spec-text">{item.text}</p>}
+      </Accordion>
+    ))
+  }
+</div>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(32px, 5vw, 72px);
+  }
+
+  .columns :global(.spec-text) {
+    font-size: 16.5px;
+    line-height: 1.68;
+    margin: 0;
+    padding: 0 0 24px;
+    max-width: 62ch;
+    color: color-mix(in srgb, var(--color-text) 76%, transparent);
+  }
+
+  @media (max-width: 820px) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

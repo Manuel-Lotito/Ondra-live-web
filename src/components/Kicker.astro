@@ -1,0 +1,43 @@
+---
+/**
+ * Small uppercase label with a leading accent line, shown above headings.
+ * `spacing` is the bottom margin in px; `tone` picks the brand or muted color.
+ */
+interface Props {
+  tone?: 'brand' | 'muted';
+  spacing?: number;
+}
+
+const { tone = 'brand', spacing = 18 } = Astro.props;
+---
+
+<p class:list={['kicker', tone]} style={`--kicker-spacing: ${spacing}px`} data-reveal="kicker">
+  <span class="line" aria-hidden="true"></span>
+  <slot />
+</p>
+
+<style>
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 var(--kicker-spacing);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .brand {
+    color: var(--color-brand);
+  }
+
+  .muted {
+    color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  }
+
+  .line {
+    width: 44px;
+    height: 1px;
+    background: var(--color-accent);
+  }
+</style>

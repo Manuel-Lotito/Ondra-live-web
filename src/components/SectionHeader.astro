@@ -1,0 +1,42 @@
+---
+import type { SectionText } from '../data/types';
+import Kicker from './Kicker.astro';
+
+/** Kicker, h2 and optional intro paragraph that open a content section. */
+interface Props {
+  text: SectionText;
+  /** Max width of the h2, in ch. */
+  titleWidth?: number;
+}
+
+const { text, titleWidth = 22 } = Astro.props;
+---
+
+<Kicker>{text.kicker}</Kicker>
+<h2 class:list={['title', { 'has-intro': text.intro }]} style={`--title-width: ${titleWidth}ch`} data-reveal="up">
+  {text.title}
+</h2>
+{text.intro && <p class="intro" data-reveal="up">{text.intro}</p>}
+
+<style>
+  .title {
+    font-weight: 600;
+    font-size: clamp(32px, 3.6vw, 46px);
+    line-height: 1.15;
+    letter-spacing: 0.006em;
+    margin: 0 0 44px;
+    max-width: var(--title-width);
+  }
+
+  .title.has-intro {
+    margin-bottom: 14px;
+  }
+
+  .intro {
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 58ch;
+    margin: 0 0 52px;
+    color: color-mix(in srgb, var(--color-text) 74%, transparent);
+  }
+</style>

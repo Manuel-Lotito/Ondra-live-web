@@ -1,6 +1,7 @@
 ---
 import logo from '../assets/ondra-live.svg';
 import { CONTACT, FOOTER_TAGLINE, SITE_NAME } from '../data/site';
+import { UI } from '../data/ui';
 
 const LOGO_HEIGHT = 17;
 const logoWidth = Math.round((LOGO_HEIGHT * logo.width) / logo.height);
@@ -10,7 +11,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="inner">
     <span class="logo">
-      <img src={logo.src} alt="ONDRA.live" width={logoWidth} height={LOGO_HEIGHT} />
+      <img src={logo.src} alt={UI.footerLogoAlt} width={logoWidth} height={LOGO_HEIGHT} />
     </span>
     <span class="tagline">{FOOTER_TAGLINE}</span>
     <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
