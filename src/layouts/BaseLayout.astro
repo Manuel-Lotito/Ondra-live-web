@@ -6,6 +6,7 @@ import barlowCondensed600 from '@fontsource/barlow-condensed/files/barlow-conden
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/reveal.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import type { PageId } from '../data/nav';
@@ -40,6 +41,18 @@ const ogImageUrl = og ? new URL(og.src, site).href : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Scroll reveal: hide [data-reveal] before the first paint (see src/styles/reveal.css).
+      // If src/scripts/reveal.ts has not started within 3 s, show everything.
+      (function () {
+        var d = document.documentElement;
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('rv');
+        setTimeout(function () {
+          if (!d.hasAttribute('data-rv-ready')) d.classList.remove('rv');
+        }, 3000);
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
@@ -73,6 +86,9 @@ const ogImageUrl = og ? new URL(og.src, site).href : undefined;
       </main>
       <Footer />
     </div>
+    <script>
+      import '../scripts/reveal';
+    </script>
   </body>
 </html>
 
