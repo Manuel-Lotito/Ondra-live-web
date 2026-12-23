@@ -42,11 +42,12 @@ export const CONTACT_FORM = {
   submit: CTA_LABEL,
   /**
    * Shown on submit while the form is not connected:
-   * "{before}{email link}{middle}{WhatsApp link}".
+   * "{before}{email link}{middle}{WhatsApp link}{after}".
    */
   unavailable: {
     before: 'El formulario todavía no está disponible. Escribinos a ',
     middle: ' o por ',
     whatsapp: 'WhatsApp',
+    after: '.',
   },
 } as const;
