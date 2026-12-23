@@ -19,9 +19,11 @@ interface Props {
   page: PageId;
   /** Source of the Open Graph image (the page's hero photo) and its alt text. */
   ogImage?: { src: ImageMetadata; alt: string };
+  /** Always noindex this page, even when INDEXABLE is true (404). Also drops the canonical URL. */
+  noindex?: boolean;
 }
 
-const { title, description, page, ogImage } = Astro.props;
+const { title, description, page, ogImage, noindex = false } = Astro.props;
 
 // Every absolute URL derives from Astro.site, which astro.config.mjs takes from SITE_URL.
 const site = Astro.site!;
@@ -55,8 +57,8 @@ const ogImageUrl = og ? new URL(og.src, site).href : undefined;
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonical} />
+    {(!INDEXABLE || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="preload" href={barlowCondensed600} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={barlow400} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
@@ -64,7 +66,7 @@ const ogImageUrl = og ? new URL(og.src, site).href : undefined;
     <meta property="og:locale" content="es_AR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     {
       og && ogImage && (
         <>

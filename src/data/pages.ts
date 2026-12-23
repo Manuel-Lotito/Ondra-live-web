@@ -27,4 +27,18 @@ export const PAGE_META: Record<PageId, PageMeta> = {
     title: `${OTROS_HERO.kicker} | Ondra live`,
     description: OTROS_HERO.text,
   },
+  'not-found': {
+    title: 'Página no encontrada | Ondra live',
+    description: 'La página que buscás no existe o cambió de dirección.',
+  },
 };
+
+/**
+ * Copy of the 404 page. NEW copy: the mockup has no 404 page, so these texts
+ * were written for this site and are not in Ondra.dc.html.
+ */
+export const NOT_FOUND = {
+  title: 'Página no encontrada',
+  text: 'La página que buscás no existe o cambió de dirección.',
+  link: { href: '/', label: 'Volver al inicio' },
+} as const;
