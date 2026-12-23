@@ -1,8 +1,10 @@
 import { getImage } from 'astro:assets';
 import specBg from '../assets/spec-bg.jpg';
 
-/** CSS url() of the optimized texture behind process and case cards. */
-export async function cardBackground(): Promise<string> {
-  const image = await getImage({ src: specBg, format: 'webp' });
-  return `url('${image.src}')`;
+let cached: Promise<string> | undefined;
+
+/** CSS url() of the optimized texture behind every Card. Computed once per build. */
+export function cardBackground(): Promise<string> {
+  cached ??= getImage({ src: specBg, format: 'webp' }).then((image) => `url('${image.src}')`);
+  return cached;
 }

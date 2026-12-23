@@ -1,0 +1,99 @@
+---
+import { CONTACT_SECTION } from '../data/contact';
+import { CONTACT } from '../data/site';
+import ContactForm from './ContactForm.astro';
+import Kicker from './Kicker.astro';
+
+/** Contact section (#contacto): contact details on the left, quote form on the right. */
+---
+
+<section id="contacto" class="contact">
+  <div class="grid">
+    <div>
+      <Kicker>{CONTACT_SECTION.kicker}</Kicker>
+      <h2 class="title" data-reveal="up">{CONTACT_SECTION.title}</h2>
+      <p class="text" data-reveal="up">{CONTACT_SECTION.text}</p>
+      <dl class="details" data-reveal="up">
+        <div class="detail">
+          <dt>{CONTACT_SECTION.emailLabel}</dt>
+          <dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd>
+        </div>
+        <div class="detail">
+          <dt>{CONTACT_SECTION.phoneLabel}</dt>
+          <dd>{CONTACT.phone}</dd>
+        </div>
+        <div class="detail">
+          <dt>{CONTACT_SECTION.baseLabel}</dt>
+          <dd class="base">{CONTACT_SECTION.base}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <ContactForm />
+  </div>
+</section>
+
+<style>
+  .contact {
+    border-top: 1px solid var(--color-divider);
+    margin-top: 40px;
+    padding: 84px 24px 90px;
+  }
+
+  .grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 48px clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.18;
+    letter-spacing: 0.006em;
+    margin: 0 0 18px;
+    max-width: 20ch;
+  }
+
+  .text {
+    font-size: 15.5px;
+    line-height: 1.68;
+    margin: 0 0 28px;
+    max-width: 46ch;
+    color: color-mix(in srgb, var(--color-text) 74%, transparent);
+  }
+
+  .details {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    font-size: 14.5px;
+  }
+
+  .detail {
+    display: flex;
+    gap: 10px;
+  }
+
+  dt {
+    min-width: 92px;
+    color: color-mix(in srgb, var(--color-text) 52%, transparent);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .base {
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

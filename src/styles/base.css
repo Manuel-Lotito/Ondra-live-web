@@ -59,8 +59,11 @@ h1, h2, h3, h4 {
 /* Anchored sections stop below the sticky header instead of under it. */
 section[id] { scroll-margin-top: var(--header-height); }
 
-/* Smaller top padding for every section but the hero on phones. The id in
-   :not() gives this rule more weight than the components' scoped styles. */
+/* Smaller top padding for every section but the hero on phones. This rule
+   comes from the mockup (`section:not(#top) { padding-top: 60px !important }`)
+   and intentionally overrides each section's own top padding below 560px.
+   The id in :not() gives it more weight than the components' scoped styles,
+   so no !important is needed. */
 @media (max-width: 560px) {
   section:not(#top) { padding-top: 60px; }
 }

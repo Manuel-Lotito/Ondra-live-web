@@ -2,8 +2,8 @@
  * Content of the WiFi page (/), verbatim from the mockup (Ondra.dc.html).
  * Data the mockup defines but does not render is not ported.
  */
-import type { ImageMetadata } from 'astro';
-import type { HeroContent, NumberedItem, SectionText } from './types';
+import { WHATSAPP_MESSAGES } from './site';
+import type { Case, HeroContent, NumberedItem, Poster, SectionText, Spec, Step } from './types';
 import heroImage from '../assets/hero-wifi.jpg';
 import airbag from '../assets/eventos/airbag.webp';
 import bsasCumbia from '../assets/eventos/bsasscumbia.webp';
@@ -23,26 +23,6 @@ import theDriverEra from '../assets/eventos/tde.webp';
 import theCult from '../assets/eventos/thecult.webp';
 import ultra from '../assets/eventos/ultra.webp';
 
-export interface Poster {
-  image: ImageMetadata;
-  alt: string;
-}
-
-export interface Spec {
-  title: string;
-  text: string;
-}
-
-export interface Step extends NumberedItem {
-  timing: string;
-}
-
-export interface Case {
-  type: string;
-  name: string;
-  text: string;
-}
-
 export const WIFI_HERO: HeroContent = {
   image: heroImage,
   imageAlt: 'Vista aérea de un festival con despliegue de WiFi',
@@ -51,6 +31,7 @@ export const WIFI_HERO: HeroContent = {
   text: 'En Ondra live nos especializamos en ofrecer soluciones avanzadas para el despliegue de Internet y WiFi en eventos de cualquier tamaño y tipo. Nuestra misión es garantizar que los asistentes disfruten de una experiencia digital fluida y sin interrupciones.',
   secondary: { href: '#casos', label: 'Ver casos' },
   pie: 'Operando desde Argentina · festivales, estadios y eventos masivos',
+  whatsappMessage: WHATSAPP_MESSAGES.quote,
 };
 
 export const POSTERS_SECTION = {

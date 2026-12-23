@@ -32,7 +32,10 @@ export function pageLinks(page: PageId): NavLink[] {
   return page === 'otros' ? [SECONDARY_LINKS[page]] : [SECONDARY_LINKS[page], FAQ_LINK];
 }
 
+/** Label of the quote buttons: header and hero CTA, and the contact form's submit. */
+export const CTA_LABEL = 'Pedir cotización';
+
 /** "Otros servicios" has no contact form, so its CTA goes to the WiFi page's form. */
 export function ctaLink(page: PageId): { href: string; label: string } {
-  return { href: page === 'otros' ? '/#contacto' : '#contacto', label: 'Pedir cotización' };
+  return { href: page === 'otros' ? '/#contacto' : '#contacto', label: CTA_LABEL };
 }

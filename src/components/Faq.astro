@@ -1,0 +1,148 @@
+---
+import { FAQ_KICKER } from '../data/faqs';
+import type { FaqItem } from '../data/types';
+import Accordion from './Accordion.astro';
+import Kicker from './Kicker.astro';
+
+/**
+ * FAQ section (#faq): title and intro on the left, questions on the right.
+ * One answer open at a time. Used on the WiFi and CCTV pages.
+ */
+interface Props {
+  title: string;
+  intro: string;
+  items: readonly FaqItem[];
+}
+
+const { title, intro, items } = Astro.props;
+const entries = items.map((item) => ({ ...item, title: item.question }));
+---
+
+<section id="faq" class="faq">
+  <div class="inner">
+    <Kicker>{FAQ_KICKER}</Kicker>
+    <div class="grid">
+      <div>
+        <h2 class="title" data-reveal="up">{title}</h2>
+        <p class="intro" data-reveal="up">{intro}</p>
+      </div>
+      <Accordion name="faq" variant="faq" items={entries}>
+        {
+          (item: FaqItem) => (
+            <div class="answer">
+              {item.paragraphs.map((paragraph) => (
+                <p class="paragraph">{paragraph}</p>
+              ))}
+              {item.bullets && item.bullets.length > 0 && (
+                <ul class="bullets">
+                  {item.bullets.map((bullet) => (
+                    <li class="bullet">
+                      <span class="dot" aria-hidden="true" />
+                      <span class="bullet-title">{bullet.title}</span>
+                      {bullet.text && <p class="bullet-text">{bullet.text}</p>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )
+        }
+      </Accordion>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding: 80px 24px 48px;
+  }
+
+  .inner {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(32px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.1;
+    letter-spacing: 0.004em;
+    margin: 0 0 18px;
+    max-width: 20ch;
+  }
+
+  .intro {
+    font-size: 15.5px;
+    line-height: 1.68;
+    margin: 0;
+    max-width: 46ch;
+    color: color-mix(in srgb, var(--color-text) 74%, transparent);
+  }
+
+  /* The answers are slot content rendered inside Accordion, so their styles
+     are global under .faq. */
+  .faq :global(.answer) {
+    display: grid;
+    gap: 12px;
+    padding: 0 0 24px;
+  }
+
+  .faq :global(.paragraph) {
+    font-size: 15px;
+    line-height: 1.68;
+    margin: 0;
+    max-width: 62ch;
+    color: color-mix(in srgb, var(--color-text) 74%, transparent);
+  }
+
+  .faq :global(.bullets) {
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    max-width: 62ch;
+  }
+
+  .faq :global(.bullet) {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    gap: 4px 10px;
+    align-items: baseline;
+  }
+
+  .faq :global(.dot) {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    transform: translateY(-3px);
+  }
+
+  .faq :global(.bullet-title) {
+    font-size: 15px;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-text) 92%, transparent);
+  }
+
+  .faq :global(.bullet-text) {
+    grid-column: 2;
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: color-mix(in srgb, var(--color-text) 70%, transparent);
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

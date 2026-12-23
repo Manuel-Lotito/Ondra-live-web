@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import type { ClientLogo } from '../data/types';
+
+/** Strip of client logos under a small heading. Used on the WiFi and CCTV pages. */
+interface Props {
+  label: string;
+  heading: string;
+  logos: readonly ClientLogo[];
+}
+
+const { label, heading, logos } = Astro.props;
+
+/** Logos are capped at this height (from the mockup). */
+const MAX_HEIGHT = 74;
+/** Widest grid column the logos get: two columns at 460px. */
+const MAX_WIDTH = 200;
+
+/**
+ * Size of the 1x image: the logo's width at MAX_HEIGHT, capped by the widest
+ * column and by the source, so it is never upscaled on screen.
+ */
+function displaySize(logo: ClientLogo) {
+  const { width, height } = logo.image;
+  const w = Math.min(width, MAX_WIDTH, Math.ceil((MAX_HEIGHT * width) / height));
+  return { width: w, height: Math.round((w * height) / width), retina: 2 * w <= width };
+}
+
+/**
+ * Inline sizing that reproduces the mockup's (auto size capped by the column
+ * and MAX_HEIGHT) before the image loads, so lazy logos do not shift the page:
+ * the width is the source width capped at MAX_HEIGHT, and the source ratio
+ * gives the height.
+ */
+function boxStyle(logo: ClientLogo) {
+  const { width, height } = logo.image;
+  const maxWidth = Math.min(width, (MAX_HEIGHT * width) / height);
+  return `--logo-width: ${maxWidth.toFixed(3)}px; aspect-ratio: ${width} / ${height}`;
+}
+---
+
+<section class="clients" aria-label={label}>
+  <p class="heading" data-reveal="up">{heading}</p>
+  <div class="grid">
+    {
+      logos.map((logo) => {
+        const size = displaySize(logo);
+        return (
+          <Image
+            src={logo.image}
+            alt={logo.alt}
+            width={size.width}
+            height={size.height}
+            densities={size.retina ? [1, 2] : undefined}
+            format="webp"
+            loading="lazy"
+            decoding="async"
+            class:list={['logo', logo.treatment]}
+            style={boxStyle(logo)}
+            data-reveal="up"
+          />
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .clients {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 70px 24px 40px;
+    overflow: hidden;
+  }
+
+  .heading {
+    margin: 0 0 34px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: center;
+    gap: 24px;
+  }
+
+  .logo {
+    width: min(100%, var(--logo-width));
+    height: auto;
+    justify-self: center;
+    object-fit: contain;
+    opacity: 0.78;
+  }
+
+  /* The mockup's three filters, one per group of logos. */
+  .dark {
+    filter: grayscale(1) brightness(0.55) contrast(1.15);
+  }
+
+  .darker {
+    filter: grayscale(1) brightness(0.5) contrast(1.15);
+  }
+
+  .inverted {
+    filter: grayscale(1) invert(1) brightness(0.45) contrast(1.2);
+    opacity: 0.8;
+  }
+
+  @media (max-width: 780px) {
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 460px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

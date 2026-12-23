@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import { ctaLink, type PageId } from '../data/nav';
-import { WHATSAPP_MESSAGES, whatsappUrl } from '../data/site';
+import { whatsappUrl } from '../data/site';
 import type { HeroContent } from '../data/types';
 import { UI } from '../data/ui';
 import Icon from './Icon.astro';
@@ -15,7 +15,7 @@ interface Props {
 
 const { content, page } = Astro.props;
 const cta = ctaLink(page);
-const whatsappHref = whatsappUrl(page === 'otros' ? WHATSAPP_MESSAGES.info : WHATSAPP_MESSAGES.quote);
+const whatsappHref = whatsappUrl(content.whatsappMessage);
 ---
 
 <section id="top" class="hero">

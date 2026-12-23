@@ -1,5 +1,8 @@
 ---
 import CaseCards from '../components/CaseCards.astro';
+import ClientLogos from '../components/ClientLogos.astro';
+import Contact from '../components/Contact.astro';
+import Faq from '../components/Faq.astro';
 import Hero from '../components/Hero.astro';
 import NumberedRows from '../components/NumberedRows.astro';
 import PosterCarousel from '../components/PosterCarousel.astro';
@@ -8,6 +11,8 @@ import Section from '../components/Section.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import Specs from '../components/Specs.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { CLIENTES, CLIENTES_SECTION } from '../data/clientes';
+import { FAQ_WIFI, FAQ_WIFI_INTRO, FAQ_WIFI_TITLE } from '../data/faqs';
 import { PAGE_META } from '../data/pages';
 import {
   CAPACIDADES,
@@ -50,4 +55,10 @@ const { title, description } = PAGE_META.wifi;
     <SectionHeader text={CASOS_SECTION} />
     <CaseCards cases={CASOS} />
   </Section>
+
+  <ClientLogos label={CLIENTES_SECTION.label} heading={CLIENTES_SECTION.heading} logos={CLIENTES} />
+
+  <Faq title={FAQ_WIFI_TITLE} intro={FAQ_WIFI_INTRO} items={FAQ_WIFI} />
+
+  <Contact />
 </BaseLayout>
