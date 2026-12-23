@@ -8,7 +8,8 @@
  *   <Accordion name="x" items={items}>{(item) => <p>{item.text}</p>}</Accordion>
  *
  * `variant` picks the mockup's typography: "specs" (uppercase, 25px) or
- * "faq" (sentence case, 21px, sign aligned with the first line).
+ * "faq" (sentence case, 21px, sign aligned with the first line). It maps to
+ * the class `variant-<name>`, so it never collides with section classes.
  */
 interface Props {
   name: string;
@@ -20,7 +21,7 @@ const { name, items, variant = 'specs' } = Astro.props;
 const panels = await Promise.all(items.map((item) => Astro.slots.render('default', [item])));
 ---
 
-<div class:list={['accordion', variant]}>
+<div class:list={['accordion', `variant-${variant}`]}>
   {
     items.map((item, i) => (
       <details class="item" name={name} data-reveal="up">
@@ -57,14 +58,14 @@ const panels = await Promise.all(items.map((item) => Astro.slots.render('default
     font-weight: 600;
   }
 
-  .specs .summary {
+  .variant-specs .summary {
     font-size: 25px;
     line-height: 1.24;
     letter-spacing: 0.01em;
     text-transform: uppercase;
   }
 
-  .faq .summary {
+  .variant-faq .summary {
     align-items: flex-start;
     font-size: 21px;
     line-height: 1.35;
@@ -97,7 +98,7 @@ const panels = await Promise.all(items.map((item) => Astro.slots.render('default
     line-height: 1;
   }
 
-  .faq .sign {
+  .variant-faq .sign {
     margin-top: 1px;
   }
 

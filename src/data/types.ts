@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import type { IconName } from '../icons/names';
 
 /** Kicker, title and optional intro that open a content section. */
 export interface SectionText {
@@ -40,6 +41,13 @@ export interface Spec {
 /** Process card: a numbered step with its timing. */
 export interface Step extends NumberedItem {
   timing: string;
+}
+
+/** Card with an icon over a textured band, a title and a text (CCTV page). */
+export interface FeatureCard {
+  icon: IconName;
+  title: string;
+  text: string;
 }
 
 /** Case study card. */

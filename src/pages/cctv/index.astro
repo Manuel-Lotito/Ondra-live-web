@@ -1,11 +1,45 @@
 ---
+import CctvOverview from '../../components/CctvOverview.astro';
+import ClientLogos from '../../components/ClientLogos.astro';
+import Contact from '../../components/Contact.astro';
+import Faq from '../../components/Faq.astro';
+import Hero from '../../components/Hero.astro';
+import NumberedRows from '../../components/NumberedRows.astro';
+import Section from '../../components/Section.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CCTV_CARDS, CCTV_CARDS_CAPTION, CCTV_HERO, CCTV_SECTION, OPERACION, OPERACION_SECTION } from '../../data/cctv';
+import { CLIENTES, CLIENTES_SECTION } from '../../data/clientes';
+import { FAQ_CCTV, FAQ_CCTV_INTRO, FAQ_CCTV_TITLE } from '../../data/faqs';
 import { PAGE_META } from '../../data/pages';
 
 const { title, description } = PAGE_META.cctv;
 ---
 
 <BaseLayout title={title} description={description} page="cctv">
-  {/* TODO(stage 5): replace with the hero, which carries the page's visible h1. */}
-  <h1 class="visually-hidden">CCTV y seguridad</h1>
+  <Hero content={CCTV_HERO} page="cctv" />
+
+  <CctvOverview text={CCTV_SECTION} caption={CCTV_CARDS_CAPTION} cards={CCTV_CARDS} />
+
+  <Section label={OPERACION_SECTION.label} maxWidth={1180} paddingTop={72} paddingBottom={20}>
+    <h2 class="operacion-title" data-reveal="up">{OPERACION_SECTION.title}</h2>
+    <NumberedRows items={OPERACION} />
+  </Section>
+
+  <ClientLogos label={CLIENTES_SECTION.label} heading={CLIENTES_SECTION.heading} logos={CLIENTES} />
+
+  <Faq title={FAQ_CCTV_TITLE} intro={FAQ_CCTV_INTRO} items={FAQ_CCTV} />
+
+  <Contact />
 </BaseLayout>
+
+<style>
+  /* The operation rows open with a plain h2, without kicker or intro. */
+  .operacion-title {
+    font-weight: 600;
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.15;
+    letter-spacing: 0.006em;
+    margin: 0 0 40px;
+    max-width: 24ch;
+  }
+</style>

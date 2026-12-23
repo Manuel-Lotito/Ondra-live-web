@@ -1,21 +1,33 @@
 ---
-/** Content section: centered, up to 1400px wide, with the mockup's vertical padding. */
+/**
+ * Content section: centered, up to `maxWidth` px wide, with the mockup's
+ * vertical padding. Give it an `id` (anchor target) or a `label`
+ * (aria-label), or both.
+ */
 interface Props {
-  id: string;
+  id?: string;
+  label?: string;
+  /** In px. */
+  maxWidth?: number;
   paddingTop?: number;
   paddingBottom?: number;
 }
 
-const { id, paddingTop = 84, paddingBottom = 40 } = Astro.props;
+const { id, label, maxWidth = 1400, paddingTop = 84, paddingBottom = 40 } = Astro.props;
 ---
 
-<section id={id} class="section" style={`--section-pt: ${paddingTop}px; --section-pb: ${paddingBottom}px`}>
+<section
+  id={id}
+  aria-label={label}
+  class="section"
+  style={`--section-max: ${maxWidth}px; --section-pt: ${paddingTop}px; --section-pb: ${paddingBottom}px`}
+>
   <slot />
 </section>
 
 <style>
   .section {
-    max-width: 1400px;
+    max-width: var(--section-max);
     margin: 0 auto;
     padding: var(--section-pt) 24px var(--section-pb);
   }

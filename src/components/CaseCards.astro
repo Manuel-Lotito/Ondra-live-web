@@ -13,7 +13,7 @@ const { cases } = Astro.props;
 <div class="grid">
   {
     cases.map((item) => (
-      <Card as="article" padding="28px 26px 30px" gap={14} data-reveal="up">
+      <Card as="article" padding="28px 26px 30px" gap={14} textLineHeight={1.65} data-reveal="up">
         <span class="tag tag-outline">{item.type}</span>
         <h3 class="title">{item.name}</h3>
         <p class="card-text">{item.text}</p>
@@ -27,7 +27,6 @@ const { cases } = Astro.props;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    --card-text-line-height: 1.65;
   }
 
   /* .tag and .tag-outline, from the design system; the mockup adds
