@@ -31,7 +31,12 @@ import {
 const { title, description } = PAGE_META.wifi;
 ---
 
-<BaseLayout title={title} description={description} page="wifi">
+<BaseLayout
+  title={title}
+  description={description}
+  page="wifi"
+  ogImage={{ src: WIFI_HERO.image, alt: WIFI_HERO.imageAlt }}
+>
   <Hero content={WIFI_HERO} page="wifi" />
 
   <PosterCarousel label={POSTERS_SECTION.label} kicker={POSTERS_SECTION.kicker} posters={POSTERS} />
