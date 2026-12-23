@@ -15,7 +15,12 @@ import { PAGE_META } from '../../data/pages';
 const { title, description } = PAGE_META.cctv;
 ---
 
-<BaseLayout title={title} description={description} page="cctv">
+<BaseLayout
+  title={title}
+  description={description}
+  page="cctv"
+  ogImage={{ src: CCTV_HERO.image, alt: CCTV_HERO.imageAlt }}
+>
   <Hero content={CCTV_HERO} page="cctv" />
 
   <CctvOverview text={CCTV_SECTION} caption={CCTV_CARDS_CAPTION} cards={CCTV_CARDS} />

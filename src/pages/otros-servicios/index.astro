@@ -8,7 +8,12 @@ import { PAGE_META } from '../../data/pages';
 const { title, description } = PAGE_META.otros;
 ---
 
-<BaseLayout title={title} description={description} page="otros">
+<BaseLayout
+  title={title}
+  description={description}
+  page="otros"
+  ogImage={{ src: OTROS_HERO.image, alt: OTROS_HERO.imageAlt }}
+>
   <Hero content={OTROS_HERO} page="otros" />
 
   <BusinessUnits text={UNIDADES_SECTION} units={UNIDADES} />
