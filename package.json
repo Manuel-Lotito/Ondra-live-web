@@ -1,0 +1,27 @@
+{
+  "name": "ondra-live-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sitio de Ondra live: WiFi, redes y CCTV para shows y eventos en Argentina.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Manuel-Lotito/Ondra-live-web.git"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
+  }
+}
