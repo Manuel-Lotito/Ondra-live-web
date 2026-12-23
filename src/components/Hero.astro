@@ -16,6 +16,8 @@ interface Props {
 const { content, page } = Astro.props;
 const cta = ctaLink(page);
 const whatsappHref = whatsappUrl(content.whatsappMessage);
+// The <img> fallback keeps the source format: Astro would otherwise turn a WebP source into a PNG.
+const fallbackFormat = content.image.format === 'webp' ? 'webp' : 'jpg';
 ---
 
 <section id="top" class="hero">
@@ -24,6 +26,7 @@ const whatsappHref = whatsappUrl(content.whatsappMessage);
       src={content.image}
       alt={content.imageAlt}
       formats={['avif', 'webp']}
+      fallbackFormat={fallbackFormat}
       widths={[640, 960, 1280, 1600]}
       sizes="100vw"
       loading="eager"

@@ -75,3 +75,13 @@ export interface FaqItem {
   paragraphs: readonly string[];
   bullets?: readonly FaqBullet[];
 }
+
+/** Card of another Ondra business unit, linking to its external site. */
+export interface BusinessUnit {
+  icon: IconName;
+  /** Small uppercase label above the title. */
+  name: string;
+  title: string;
+  text: string;
+  link: { href: string; label: string };
+}
