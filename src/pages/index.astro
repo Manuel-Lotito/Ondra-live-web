@@ -1,0 +1,19 @@
+---
+import { INDEXABLE, SITE_NAME } from '../data/site';
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
+    <title>{SITE_NAME}</title>
+  </head>
+  <body>
+    <main>
+      <h1>{SITE_NAME}</h1>
+      <p>Sitio en construcción.</p>
+    </main>
+  </body>
+</html>
