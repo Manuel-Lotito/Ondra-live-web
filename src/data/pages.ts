@@ -1,3 +1,4 @@
+import { CCTV_HERO } from './cctv';
 import type { PageId } from './nav';
 
 export interface PageMeta {
@@ -14,10 +15,11 @@ export const PAGE_META: Record<PageId, PageMeta> = {
     title: 'Internet y WiFi para eventos y shows en Argentina | Ondra live',
     description: WIFI_DESCRIPTION,
   },
-  // TODO(stage 5): replace with the CCTV page's own SEO copy.
+  // The mockup only defines meta for the WiFi page: the CCTV page's title and
+  // description reuse its hero kicker and text, verbatim.
   cctv: {
-    title: 'CCTV y seguridad | Ondra live',
-    description: WIFI_DESCRIPTION,
+    title: `${CCTV_HERO.kicker} | Ondra live`,
+    description: CCTV_HERO.text,
   },
   // TODO(stage 6): replace with the "Otros servicios" page's own SEO copy.
   otros: {
