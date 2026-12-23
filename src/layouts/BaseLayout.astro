@@ -1,6 +1,8 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
+import barlow400 from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import barlowCondensed600 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2?url';
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
@@ -42,6 +44,8 @@ const ogImageUrl = og ? new URL(og.src, site).href : undefined;
     <meta name="description" content={description} />
     {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={barlowCondensed600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={barlow400} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="es_AR" />
