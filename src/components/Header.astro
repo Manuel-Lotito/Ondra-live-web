@@ -1,6 +1,7 @@
 ---
 import logo from '../assets/ondra-live.svg';
 import { TABS, ctaLink, pageLinks, type PageId } from '../data/nav';
+import { UI } from '../data/ui';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -16,11 +17,11 @@ const cta = ctaLink(page);
 ---
 
 <header class="header">
-  <a class="logo" href="/" aria-label="Ondra live">
+  <a class="logo" href="/" aria-label={UI.logoLinkLabel}>
     <img src={logo.src} alt="" width={logoWidth} height={LOGO_HEIGHT} />
   </a>
 
-  <nav class="tabs" aria-label="Servicios">
+  <nav class="tabs" aria-label={UI.servicesNavLabel}>
     {
       TABS.map((tab) => (
         <a
@@ -37,7 +38,7 @@ const cta = ctaLink(page);
     }
   </nav>
 
-  <nav class="page-links" aria-label="En esta página">
+  <nav class="page-links" aria-label={UI.pageNavLabel}>
     {
       links.map((link) => (
         <a class="page-link" href={link.href}>
@@ -121,7 +122,7 @@ const cta = ctaLink(page);
 
   .tab[aria-current='page'],
   .tab[aria-current='page']:hover {
-    color: #2b5aa9;
+    color: var(--color-brand);
   }
 
   .tab-underline {
@@ -144,21 +145,21 @@ const cta = ctaLink(page);
     padding: 9px 15px;
     white-space: nowrap;
     flex: none;
-    background: #2b5aa9;
-    border: 1px solid #2b5aa9;
+    background: var(--color-brand);
+    border: 1px solid var(--color-brand);
     border-radius: 2px;
     font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #f9f7f1;
+    color: var(--color-on-brand);
   }
 
   .cta:hover {
-    background: #1f4686;
-    border-color: #1f4686;
-    color: #f9f7f1;
+    background: var(--color-brand-hover);
+    border-color: var(--color-brand-hover);
+    color: var(--color-on-brand);
   }
 
   @media (max-width: 1280px) {

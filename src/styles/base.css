@@ -41,10 +41,10 @@ img { display: block; max-width: 100%; }
   html { scroll-behavior: smooth; }
 }
 
-body { text-wrap: pretty; background: #f9f7f1; }
+body { text-wrap: pretty; background: var(--color-bg); }
 
-a { color: #2b5aa9; text-decoration: none; }
-a:hover { color: #2b5aa9; }
+a { color: var(--color-brand); text-decoration: none; }
+a:hover { color: var(--color-brand); }
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
@@ -55,6 +55,15 @@ h1, h2, h3, h4 {
 @keyframes ondraPulse { 0%, 100% { opacity: .3 } 50% { opacity: 1 } }
 @keyframes ondraMarquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
 @keyframes ondraVaiven { from { transform: translateX(0) } to { transform: translateX(calc(-100% + 100vw)) } }
+
+/* Anchored sections stop below the sticky header instead of under it. */
+section[id] { scroll-margin-top: var(--header-height); }
+
+/* Smaller top padding for every section but the hero on phones. The id in
+   :not() gives this rule more weight than the components' scoped styles. */
+@media (max-width: 560px) {
+  section:not(#top) { padding-top: 60px; }
+}
 
 /* Page background: concentric rings pushed to the side, alternating right and left. */
 [data-fondo="circulos"] {

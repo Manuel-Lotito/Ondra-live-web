@@ -1,0 +1,96 @@
+---
+import type { Case } from '../data/wifi';
+import { cardBackground } from '../utils/cardBackground';
+
+/** Case studies as cards, each an <article>. */
+interface Props {
+  cases: readonly Case[];
+}
+
+const { cases } = Astro.props;
+const background = await cardBackground();
+---
+
+<div class="grid" style={`--card-texture: ${background}`}>
+  {
+    cases.map((item) => (
+      <article class="card" data-reveal="up">
+        <span class="tag tag-outline">{item.type}</span>
+        <h3 class="title">{item.name}</h3>
+        <p class="text">{item.text}</p>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    border: 1px solid var(--color-accent-200);
+    border-radius: var(--radius-md);
+    background-image:
+      linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--color-accent-200) 88%, transparent),
+        color-mix(in srgb, var(--color-accent-100) 94%, transparent) 70%
+      ),
+      var(--card-texture);
+    background-size: cover, cover;
+    background-position: center, center;
+    padding: 28px 26px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card:hover {
+    border-color: var(--color-accent-300);
+  }
+
+  /* .tag and .tag-outline, from the design system. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    padding: 3px 10px;
+    border-radius: calc(var(--radius-md) * 0.75);
+  }
+
+  .tag-outline {
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .card .tag {
+    align-self: flex-start;
+    font-weight: 500;
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.28;
+    letter-spacing: 0.012em;
+    margin: 0;
+  }
+
+  .text {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.65;
+    margin: 0;
+    color: color-mix(in srgb, var(--color-text) 74%, transparent);
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

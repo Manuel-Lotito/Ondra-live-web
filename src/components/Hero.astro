@@ -1,0 +1,219 @@
+---
+import { Picture } from 'astro:assets';
+import { ctaLink, type PageId } from '../data/nav';
+import { WHATSAPP_MESSAGES, whatsappUrl } from '../data/site';
+import type { HeroContent } from '../data/types';
+import { UI } from '../data/ui';
+import Icon from './Icon.astro';
+import Kicker from './Kicker.astro';
+
+/** Page hero: background photo with veils, the page's h1 and the contact buttons. */
+interface Props {
+  content: HeroContent;
+  page: PageId;
+}
+
+const { content, page } = Astro.props;
+const cta = ctaLink(page);
+const whatsappHref = whatsappUrl(page === 'otros' ? WHATSAPP_MESSAGES.info : WHATSAPP_MESSAGES.quote);
+---
+
+<section id="top" class="hero">
+  <div class="media" data-reveal="zoom">
+    <Picture
+      src={content.image}
+      alt={content.imageAlt}
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="photo"
+    />
+    <div class="veil"></div>
+    <div class="fade"></div>
+  </div>
+
+  <div class="content">
+    <Kicker spacing={22}>{content.kicker}</Kicker>
+    <h1 class="title" data-reveal="up">{content.title}</h1>
+    <p class="text" data-reveal="up">{content.text}</p>
+
+    <div class="actions" data-reveal="up">
+      <a class="button" href={cta.href}>
+        {cta.label}<Icon name="arrow-up-right" size="17px" />
+      </a>
+      <a class="button" href={whatsappHref} target="_blank" rel="noopener">
+        <Icon name="whatsapp-logo" size="22px" />{UI.whatsappLabel}
+      </a>
+      <a class="secondary" href={content.secondary.href}>
+        {content.secondary.label}<Icon name="arrow-down" size="15px" />
+      </a>
+    </div>
+
+    <div class="pie" data-reveal="up">
+      <span class="dot" aria-hidden="true"></span>
+      {content.pie}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: clamp(520px, 76vh, 760px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--color-accent-900);
+  }
+
+  .media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .media :global(.photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.7) contrast(1.05);
+  }
+
+  .veil,
+  .fade {
+    position: absolute;
+    inset: 0;
+  }
+
+  .veil {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-bg) 96%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 90%, transparent) 46%,
+      color-mix(in srgb, var(--color-bg) 64%, transparent) 68%,
+      color-mix(in srgb, var(--color-bg) 14%, transparent) 88%,
+      transparent 100%
+    );
+  }
+
+  .fade {
+    background: linear-gradient(0deg, var(--color-bg) 0%, transparent 16%);
+  }
+
+  .content {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 92px 24px 84px;
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: clamp(42px, 5.4vw, 78px);
+    line-height: 1.03;
+    letter-spacing: 0.002em;
+    margin: 0 0 26px;
+    max-width: 17ch;
+  }
+
+  .text {
+    font-size: 17.5px;
+    line-height: 1.65;
+    max-width: 52ch;
+    margin: 0 0 32px;
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px 26px;
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: 680px;
+  }
+
+  .button,
+  .secondary {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .button {
+    gap: 12px;
+    padding: 15px 24px;
+    background: var(--color-brand);
+    border: 1px solid var(--color-brand);
+    border-radius: 2px;
+    color: var(--color-on-brand);
+  }
+
+  .button:hover {
+    background: var(--color-brand-hover);
+    border-color: var(--color-brand-hover);
+    color: var(--color-on-brand);
+  }
+
+  .secondary {
+    gap: 10px;
+    padding: 15px 0 13px;
+    border-bottom: 1px solid var(--color-text);
+    color: var(--color-text);
+  }
+
+  .secondary:hover {
+    color: var(--color-brand);
+    border-color: var(--color-brand);
+  }
+
+  .pie {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    font-size: 13.5px;
+    color: color-mix(in srgb, var(--color-text) 62%, transparent);
+  }
+
+  .dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: ondraPulse 2.4s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .veil {
+      background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+    }
+
+    .content {
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .title {
+      font-size: 36px;
+    }
+  }
+</style>

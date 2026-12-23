@@ -1,11 +1,53 @@
 ---
+import CaseCards from '../components/CaseCards.astro';
+import Hero from '../components/Hero.astro';
+import NumberedRows from '../components/NumberedRows.astro';
+import PosterCarousel from '../components/PosterCarousel.astro';
+import ProcessCards from '../components/ProcessCards.astro';
+import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Specs from '../components/Specs.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PAGE_META } from '../data/pages';
+import {
+  CAPACIDADES,
+  CAPACIDADES_SECTION,
+  CASOS,
+  CASOS_SECTION,
+  ESPECIFICACIONES,
+  ESPECIFICACIONES_SECTION,
+  POSTERS,
+  POSTERS_SECTION,
+  PROCESO,
+  PROCESO_SECTION,
+  WIFI_HERO,
+} from '../data/wifi';
 
 const { title, description } = PAGE_META.wifi;
 ---
 
 <BaseLayout title={title} description={description} page="wifi">
-  {/* TODO(stage 3): replace with the hero, which carries the page's visible h1. */}
-  <h1 class="visually-hidden">WiFi y redes</h1>
+  <Hero content={WIFI_HERO} page="wifi" />
+
+  <PosterCarousel label={POSTERS_SECTION.label} kicker={POSTERS_SECTION.kicker} posters={POSTERS} />
+
+  <Section id="capacidades" paddingTop={92} paddingBottom={20}>
+    <SectionHeader text={CAPACIDADES_SECTION} titleWidth={24} />
+    <NumberedRows items={CAPACIDADES} />
+  </Section>
+
+  <Section id="especificaciones">
+    <SectionHeader text={ESPECIFICACIONES_SECTION} titleWidth={24} />
+    <Specs items={ESPECIFICACIONES} />
+  </Section>
+
+  <Section id="proceso">
+    <SectionHeader text={PROCESO_SECTION} />
+    <ProcessCards steps={PROCESO} />
+  </Section>
+
+  <Section id="casos">
+    <SectionHeader text={CASOS_SECTION} />
+    <CaseCards cases={CASOS} />
+  </Section>
 </BaseLayout>
