@@ -1,0 +1,282 @@
+---
+/**
+ * TODO: connect the form. See GitHub issue #4 "Conectar formulario de contacto"
+ * (https://github.com/Manuel-Lotito/Ondra-live-web/issues/4).
+ *
+ * Placeholder quote form, isolated on purpose: it is not connected to
+ * anything and cannot send data anywhere.
+ * - No action: the form never targets a URL or service.
+ * - method="post": nothing could land in the URL, even if a submit slipped through.
+ * - The submit button ships disabled, so without JavaScript neither a click
+ *   nor Enter in a field (implicit submission) submits the form.
+ * - The script below enables the button, cancels every submit and shows the
+ *   "not available yet" message with the email and WhatsApp links.
+ */
+import { CONTACT_FORM } from '../data/contact';
+import { CONTACT, WHATSAPP_MESSAGES, whatsappUrl } from '../data/site';
+
+const { name, email, phone, date, aforo, detail, submit, unavailable } = CONTACT_FORM;
+const whatsappHref = whatsappUrl(WHATSAPP_MESSAGES.quote);
+---
+
+<form class="form" method="post" data-contact-form data-reveal="right">
+  <div class="row">
+    <div class="field">
+      <label for="f-nombre">{name.label}</label>
+      <input class="input" id="f-nombre" name="nombre" type="text" placeholder={name.placeholder} required />
+    </div>
+    <div class="field">
+      <label for="f-mail">{email.label}</label>
+      <input class="input" id="f-mail" name="email" type="email" placeholder={email.placeholder} required />
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="f-tel">{phone.label}</label>
+      <input class="input" id="f-tel" name="telefono" type="tel" placeholder={phone.placeholder} />
+    </div>
+    <div class="field">
+      <label for="f-fecha">{date.label}</label>
+      <input class="input" id="f-fecha" name="fecha" type="date" />
+    </div>
+  </div>
+  <fieldset class="field aforo">
+    <legend id="l-aforo">{aforo.label}</legend>
+    <div class="seg">
+      {
+        aforo.options.map((option) => (
+          <label class="seg-opt">
+            <input type="radio" name="aforo" value={option.value} checked={option.value === aforo.defaultValue} />
+            <span>{option.label}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div class="field">
+    <label for="f-detalle">{detail.label}</label>
+    <textarea class="input" id="f-detalle" name="detalle" rows="4" placeholder={detail.placeholder}></textarea>
+  </div>
+  <div class="actions">
+    <button class="submit" type="submit" disabled>{submit}</button>
+    <span class="status" aria-live="polite" data-form-status></span>
+    <template data-form-unavailable>
+      {unavailable.before}<a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>{unavailable.middle}<a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener">{unavailable.whatsapp}</a
+      >{unavailable.after}
+    </template>
+  </div>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-contact-form]')) {
+    const status = form.querySelector('[data-form-status]');
+    const message = form.querySelector<HTMLTemplateElement>('template[data-form-unavailable]');
+
+    // Never send anything: the form is not connected yet.
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (status && message) status.replaceChildren(message.content.cloneNode(true));
+    });
+
+    for (const button of form.querySelectorAll<HTMLButtonElement>('button[type="submit"]')) {
+      button.disabled = false;
+    }
+  }
+</script>
+
+<style>
+  .form {
+    display: grid;
+    gap: 18px;
+    padding: 30px 28px 32px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  /* .field, .input and .seg, from the design system. */
+  .field > label,
+  .field > legend {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: color-mix(in srgb, var(--color-text) 70%, transparent);
+  }
+
+  .aforo {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .aforo > legend {
+    width: 100%;
+    padding: 0;
+  }
+
+  .input {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--color-text);
+    caret-color: var(--color-accent);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+
+  .input:hover {
+    border-color: color-mix(in srgb, var(--color-text) 45%, transparent);
+  }
+
+  .input:focus-visible {
+    border-color: var(--color-accent);
+    outline-offset: 0;
+  }
+
+  textarea.input {
+    min-height: 90px;
+    resize: vertical;
+    font-family: var(--font-body);
+  }
+
+  .seg {
+    display: inline-flex;
+    overflow: hidden;
+    margin-top: 6px;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+
+  .seg-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .seg-opt + .seg-opt {
+    border-left: 1px solid var(--color-divider);
+  }
+
+  .seg-opt input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .seg-opt:has(input:checked) {
+    color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+
+  .seg-opt:not(:has(input:checked)):hover {
+    background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  }
+
+  .seg-opt:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 24px;
+    cursor: pointer;
+    background: var(--color-brand);
+    border: 1px solid var(--color-brand);
+    border-radius: 2px;
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-on-brand);
+  }
+
+  .submit:not(:disabled):hover {
+    background: var(--color-brand-hover);
+    border-color: var(--color-brand-hover);
+  }
+
+  /* Only until the script loads; looks the same, without the pointer. */
+  .submit:disabled {
+    cursor: default;
+  }
+
+  .status {
+    font-size: 13px;
+    color: var(--color-brand);
+  }
+
+  /* Same color as the message, so underline the links (not in the mockup,
+     which has no links here). The message is inserted by the script, hence :global. */
+  .status :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 560px) {
+    .form {
+      padding: 24px 18px 26px;
+    }
+
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* As a block, the mockup's label margin collapses into the group's 6px
+       margin-top; a legend's margin never collapses, so drop it here. */
+    .aforo > legend {
+      margin-bottom: 0;
+    }
+
+    .seg-opt {
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .seg-opt + .seg-opt {
+      border-left: 0;
+    }
+
+    .seg-opt:nth-child(even) {
+      border-left: 1px solid var(--color-divider);
+    }
+
+    .seg-opt:nth-child(n + 3) {
+      border-top: 1px solid var(--color-divider);
+    }
+  }
+</style>

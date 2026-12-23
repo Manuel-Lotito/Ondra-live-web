@@ -1,6 +1,6 @@
 ---
-import type { Case } from '../data/wifi';
-import { cardBackground } from '../utils/cardBackground';
+import type { Case } from '../data/types';
+import Card from './Card.astro';
 
 /** Case studies as cards, each an <article>. */
 interface Props {
@@ -8,17 +8,16 @@ interface Props {
 }
 
 const { cases } = Astro.props;
-const background = await cardBackground();
 ---
 
-<div class="grid" style={`--card-texture: ${background}`}>
+<div class="grid">
   {
     cases.map((item) => (
-      <article class="card" data-reveal="up">
+      <Card as="article" padding="28px 26px 30px" gap={14} data-reveal="up">
         <span class="tag tag-outline">{item.type}</span>
         <h3 class="title">{item.name}</h3>
-        <p class="text">{item.text}</p>
-      </article>
+        <p class="card-text">{item.text}</p>
+      </Card>
     ))
   }
 </div>
@@ -28,32 +27,14 @@ const background = await cardBackground();
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+    --card-text-line-height: 1.65;
   }
 
-  .card {
-    border: 1px solid var(--color-accent-200);
-    border-radius: var(--radius-md);
-    background-image:
-      linear-gradient(
-        160deg,
-        color-mix(in srgb, var(--color-accent-200) 88%, transparent),
-        color-mix(in srgb, var(--color-accent-100) 94%, transparent) 70%
-      ),
-      var(--card-texture);
-    background-size: cover, cover;
-    background-position: center, center;
-    padding: 28px 26px 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .card:hover {
-    border-color: var(--color-accent-300);
-  }
-
-  /* .tag and .tag-outline, from the design system. */
+  /* .tag and .tag-outline, from the design system; the mockup adds
+     align-self and font-weight on the case cards. */
   .tag {
+    align-self: flex-start;
+    font-weight: 500;
     display: inline-flex;
     align-items: center;
     font-size: 11px;
@@ -67,25 +48,12 @@ const background = await cardBackground();
     color: var(--color-accent);
   }
 
-  .card .tag {
-    align-self: flex-start;
-    font-weight: 500;
-  }
-
   .title {
     font-weight: 600;
     font-size: 24px;
     line-height: 1.28;
     letter-spacing: 0.012em;
     margin: 0;
-  }
-
-  .text {
-    font-size: 14.5px;
-    font-weight: 500;
-    line-height: 1.65;
-    margin: 0;
-    color: color-mix(in srgb, var(--color-text) 74%, transparent);
   }
 
   @media (max-width: 900px) {

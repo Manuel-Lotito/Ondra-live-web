@@ -36,7 +36,7 @@ Sitio de producción de Ondra live (WiFi, redes y CCTV para eventos, Argentina),
 
 - Es SOLO un placeholder, en el componente aislado `ContactForm`.
 - No se conecta a nada: sin fetch, PHP, reCAPTCHA ni servicios externos.
-- Al enviar, se evita el envío real y se muestra: "El formulario todavía no está disponible. Escribinos a info@ondra.live o por WhatsApp", con los enlaces.
+- Al enviar, se evita el envío real y se muestra: "El formulario todavía no está disponible. Escribinos a info@ondra.live o por WhatsApp.", con los enlaces.
 - El botón de envío queda deshabilitado hasta que carga el JavaScript, para que los datos nunca terminen en la URL.
 - El componente lleva un TODO que apunta al issue "Conectar formulario de contacto".
 

@@ -1,6 +1,6 @@
 ---
-import type { Step } from '../data/wifi';
-import { cardBackground } from '../utils/cardBackground';
+import type { Step } from '../data/types';
+import Card from './Card.astro';
 
 /** Numbered process steps as cards. */
 interface Props {
@@ -8,21 +8,20 @@ interface Props {
 }
 
 const { steps } = Astro.props;
-const background = await cardBackground();
 ---
 
-<ol class="grid" style={`--card-texture: ${background}`}>
+<ol class="grid">
   {
     steps.map((step) => (
-      <li class="card" data-reveal="up">
+      <Card as="li" padding="26px 24px 28px" gap={12} data-reveal="up">
         <div class="head">
           <span class="num">{step.num}</span>
           <span class="rule" aria-hidden="true" />
         </div>
         <h3 class="title">{step.title}</h3>
-        <p class="text">{step.text}</p>
+        <p class="card-text">{step.text}</p>
         <p class="timing">{step.timing}</p>
-      </li>
+      </Card>
     ))
   }
 </ol>
@@ -35,28 +34,6 @@ const background = await cardBackground();
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .card {
-    border: 1px solid var(--color-accent-200);
-    border-radius: var(--radius-md);
-    background-image:
-      linear-gradient(
-        160deg,
-        color-mix(in srgb, var(--color-accent-200) 88%, transparent),
-        color-mix(in srgb, var(--color-accent-100) 94%, transparent) 70%
-      ),
-      var(--card-texture);
-    background-size: cover, cover;
-    background-position: center, center;
-    padding: 26px 24px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .card:hover {
-    border-color: var(--color-accent-300);
   }
 
   .head {
@@ -85,14 +62,6 @@ const background = await cardBackground();
     font-size: 20px;
     line-height: 1.35;
     margin: 0;
-  }
-
-  .text {
-    font-size: 14.5px;
-    font-weight: 500;
-    line-height: 1.62;
-    margin: 0;
-    color: color-mix(in srgb, var(--color-text) 74%, transparent);
   }
 
   .timing {

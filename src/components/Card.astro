@@ -1,0 +1,63 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cardBackground } from '../utils/cardBackground';
+
+/**
+ * Card surface shared by the process and case cards: blue border, rounded
+ * corners and a gradient over the paper texture, as a vertical flex column.
+ *
+ * Content comes from the slot and keeps the parent's styles. Body text with
+ * the class `card-text` gets the shared card text style; its line height
+ * can be tuned from the parent with --card-text-line-height.
+ */
+type Props = HTMLAttributes<'div'> & {
+  as?: 'div' | 'li' | 'article';
+  /** CSS padding shorthand. */
+  padding: string;
+  /** Gap between children, in px. */
+  gap: number;
+};
+
+const { as: Tag = 'div', padding, gap, class: className, ...attrs } = Astro.props;
+const texture = await cardBackground();
+---
+
+<Tag
+  class:list={['card', className]}
+  style={`--card-texture: ${texture}; --card-padding: ${padding}; --card-gap: ${gap}px`}
+  {...attrs}
+>
+  <slot />
+</Tag>
+
+<style>
+  .card {
+    border: 1px solid var(--color-accent-200);
+    border-radius: var(--radius-md);
+    background-image:
+      linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--color-accent-200) 88%, transparent),
+        color-mix(in srgb, var(--color-accent-100) 94%, transparent) 70%
+      ),
+      var(--card-texture);
+    background-size: cover, cover;
+    background-position: center, center;
+    padding: var(--card-padding);
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-gap);
+  }
+
+  .card:hover {
+    border-color: var(--color-accent-300);
+  }
+
+  .card :global(.card-text) {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: var(--card-text-line-height, 1.62);
+    margin: 0;
+    color: color-mix(in srgb, var(--color-text) 74%, transparent);
+  }
+</style>

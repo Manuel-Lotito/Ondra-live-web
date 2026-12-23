@@ -18,7 +18,7 @@ export const CONTACT = {
   whatsapp: '5491152633500',
 } as const;
 
-/** Prefilled WhatsApp messages, verbatim from the mockup. */
+/** Prefilled WhatsApp messages, verbatim from the mockup: `quote` for the WiFi and CCTV pages and the contact form, `info` for "Otros servicios". */
 export const WHATSAPP_MESSAGES = {
   quote: 'Hola Ondra live, quiero una cotización para el despliegue de red de mi evento.',
   info: 'Hola Ondra, quiero información sobre sus servicios.',

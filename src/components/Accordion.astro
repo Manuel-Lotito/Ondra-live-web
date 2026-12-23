@@ -7,20 +7,20 @@
  * The panel content comes from a function slot that receives each item:
  *   <Accordion name="x" items={items}>{(item) => <p>{item.text}</p>}</Accordion>
  *
- * Typography defaults to the mockup's specs list; override the custom
- * properties --accordion-title-size, --accordion-title-line-height and
- * --accordion-padding from the parent for other lists.
+ * `variant` picks the mockup's typography: "specs" (uppercase, 25px) or
+ * "faq" (sentence case, 21px, sign aligned with the first line).
  */
 interface Props {
   name: string;
   items: readonly { title: string }[];
+  variant?: 'specs' | 'faq';
 }
 
-const { name, items } = Astro.props;
+const { name, items, variant = 'specs' } = Astro.props;
 const panels = await Promise.all(items.map((item) => Astro.slots.render('default', [item])));
 ---
 
-<div class="accordion">
+<div class:list={['accordion', variant]}>
   {
     items.map((item, i) => (
       <details class="item" name={name} data-reveal="up">
@@ -49,16 +49,26 @@ const panels = await Promise.all(items.map((item) => Astro.slots.render('default
     display: flex;
     align-items: center;
     gap: 20px;
-    padding: var(--accordion-padding, 22px 0);
+    padding: 22px 0;
     list-style: none;
     cursor: pointer;
     color: var(--color-text);
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: var(--accordion-title-size, 25px);
-    line-height: var(--accordion-title-line-height, 1.24);
+  }
+
+  .specs .summary {
+    font-size: 25px;
+    line-height: 1.24;
     letter-spacing: 0.01em;
     text-transform: uppercase;
+  }
+
+  .faq .summary {
+    align-items: flex-start;
+    font-size: 21px;
+    line-height: 1.35;
+    letter-spacing: 0.012em;
   }
 
   .summary::-webkit-details-marker {
@@ -85,6 +95,10 @@ const panels = await Promise.all(items.map((item) => Astro.slots.render('default
     font-family: var(--font-body);
     font-size: 15px;
     line-height: 1;
+  }
+
+  .faq .sign {
+    margin-top: 1px;
   }
 
   .sign::before {
