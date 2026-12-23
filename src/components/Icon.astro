@@ -1,0 +1,41 @@
+---
+/**
+ * Inline Phosphor icon (regular weight). Decorative: hidden from assistive
+ * technology, so the surrounding element must carry the accessible name.
+ * `size` maps to the font-size the mockup gave the icon glyph.
+ */
+import type { IconName } from '../icons/names';
+
+interface Props {
+  name: IconName;
+  /** Any CSS length. */
+  size?: string;
+  class?: string;
+}
+
+const { name, size = '1em', class: className } = Astro.props;
+
+const icons = import.meta.glob<string>('../icons/phosphor/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+const source = icons[`../icons/phosphor/${name}.svg`];
+if (!source) throw new Error(`Icon not found: ${name}`);
+
+// Keep only the inner markup; the <svg> element is rendered below.
+const inner = source.replace(/^\s*<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 256 256"
+  width={size}
+  height={size}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+  class={className}
+  set:html={inner}
+/>

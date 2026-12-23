@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="2400" viewBox="0 0 900 2400">
+  <!-- Anillos concéntricos para el fondo de la página: el centro queda sobre el borde de la pantalla -->
+  <g fill="none" stroke="#93aef3" stroke-width="1">
+    <circle cx="450" cy="450" r="70" stroke-opacity=".6"/>
+    <circle cx="450" cy="450" r="120" stroke-opacity=".55"/>
+    <circle cx="450" cy="450" r="170" stroke-opacity=".5" stroke-dasharray="2 7"/>
+    <circle cx="450" cy="450" r="220" stroke-opacity=".45"/>
+    <circle cx="450" cy="450" r="270" stroke-opacity=".38"/>
+    <circle cx="450" cy="450" r="320" stroke-opacity=".32" stroke-dasharray="2 7"/>
+    <circle cx="450" cy="450" r="370" stroke-opacity=".26"/>
+    <circle cx="450" cy="450" r="420" stroke-opacity=".2"/>
+  </g>
+  <circle cx="450" cy="450" r="5" fill="#93aef3" fill-opacity=".7"/>
+</svg>

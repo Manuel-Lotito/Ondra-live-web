@@ -1,0 +1,11 @@
+/*
+ * Self-hosted fonts (Fontsource, latin subset, font-display: swap).
+ * License: SIL Open Font License 1.1, see src/assets/fonts/LICENSE-OFL.txt.
+ */
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow/latin-700.css';
+@import '@fontsource/barlow-condensed/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';

@@ -1,0 +1,58 @@
+/*
+ * Design tokens.
+ *
+ * Values come from the mockup's inline overrides (Ondra.dc.html), which win
+ * over the base design system. The radius, shadow and heading-weight tokens
+ * are taken from the base design system because the mockup does not override
+ * them and the rendered page uses those values.
+ */
+:root {
+  --font-heading: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --font-heading-weight: 500;
+  --font-body: "Barlow", system-ui, sans-serif;
+
+  --color-bg: #f9f7f1;
+  --color-surface: #fffdf7;
+  --color-text: #10192e;
+  --color-divider: #e0d8c4;
+  --color-border: #ded5c0;
+  --color-section: #0f2a6b;
+  --color-section-glow: #1c4ed8;
+
+  --color-accent: #1c4ed8;
+  --color-accent-100: #e8eefd;
+  --color-accent-200: #c8d7fa;
+  --color-accent-300: #93aef3;
+  --color-accent-400: #4a74e6;
+  --color-accent-500: #1c4ed8;
+  --color-accent-600: #1740ad;
+  --color-accent-700: #123083;
+  --color-accent-800: #0c2159;
+  --color-accent-900: #081538;
+
+  --color-accent-2: #1c4ed8;
+  --color-accent-2-300: #93aef3;
+  --color-accent-2-400: #4a74e6;
+  --color-accent-2-500: #1c4ed8;
+  --color-accent-2-600: #1740ad;
+  --color-accent-2-700: #123083;
+  --color-accent-2-800: #0c2159;
+  --color-accent-2-900: #081538;
+
+  --color-neutral-100: #fffdfa;
+  --color-neutral-200: #fbf7ee;
+  --color-neutral-300: #f2ecde;
+  --color-neutral-400: #ded5c2;
+  --color-neutral-500: #b3ab98;
+  --color-neutral-600: #6f6a5c;
+  --color-neutral-700: #e3dbc8;
+  --color-neutral-800: #2b3346;
+  --color-neutral-900: #f1ebdd;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 0 0 1px #3f424d;
+  --shadow-md: 0 0 0 1px #595d6c, 0 6px 18px rgba(0,0,0,0.55);
+}
