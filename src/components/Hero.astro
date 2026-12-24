@@ -18,6 +18,12 @@ const cta = ctaLink(page);
 const whatsappHref = whatsappUrl(content.whatsappMessage);
 // The <img> fallback keeps the source format: Astro would otherwise turn a WebP source into a PNG.
 const fallbackFormat = content.image.format === 'webp' ? 'webp' : 'jpg';
+// The photo covers the hero, so on narrow screens it is drawn wider than the viewport:
+// about as wide as its aspect ratio times the hero height (up to 760px, see .hero min-height).
+// Telling the browser that width keeps it from picking a file that then gets upscaled.
+const HERO_MAX_HEIGHT = 760;
+const coverWidth = Math.round((content.image.width / content.image.height) * HERO_MAX_HEIGHT);
+const sizes = `max(100vw, ${coverWidth}px)`;
 ---
 
 <section id="top" class="hero">
@@ -28,7 +34,7 @@ const fallbackFormat = content.image.format === 'webp' ? 'webp' : 'jpg';
       formats={['avif', 'webp']}
       fallbackFormat={fallbackFormat}
       widths={[640, 960, 1280, 1600]}
-      sizes="100vw"
+      sizes={sizes}
       loading="eager"
       fetchpriority="high"
       decoding="async"
