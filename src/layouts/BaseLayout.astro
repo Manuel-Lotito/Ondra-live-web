@@ -57,6 +57,7 @@ const ogImageUrl = og ? new URL(og.src, site).href : undefined;
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="16x16" />
     {(!INDEXABLE || noindex) && <meta name="robots" content="noindex, nofollow" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="preload" href={barlowCondensed600} as="font" type="font/woff2" crossorigin />
